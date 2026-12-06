@@ -49,7 +49,8 @@ cmake -B build-ios-device -G Xcode \
     -DCMAKE_C_FLAGS="${COMMON_C_FLAGS}" \
     -DCMAKE_CXX_FLAGS="${COMMON_CXX_FLAGS}" \
     -S .
-cmake --build build-ios-device --config Release -- -quiet
+cmake --build build-ios-sim --config Release --target llama -- -quiet
+
 echo "  Done."
 
 # 2. Build for iOS simulator (arm64 + x86_64 for Mac)
@@ -65,7 +66,8 @@ cmake -B build-ios-sim -G Xcode \
     -DCMAKE_C_FLAGS="${COMMON_C_FLAGS}" \
     -DCMAKE_CXX_FLAGS="${COMMON_CXX_FLAGS}" \
     -S .
-cmake --build build-ios-sim --config Release -- -quiet
+cmake --build build-ios-sim --config Release --target llama -- -quiet
+
 echo "  Done."
 
 echo ""
